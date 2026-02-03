@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">PR14NemitkoPR24.106</string>
+    <string name="hint_num1">Число 1</string>
+    <string name="hint_num2">Число 2</string>
+    <string name="div_by_zero">Делить на ноль нельзя</string>
+</resources>
