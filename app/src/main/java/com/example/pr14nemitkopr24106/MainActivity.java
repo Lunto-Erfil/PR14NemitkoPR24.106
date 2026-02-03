@@ -26,11 +26,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // находим элементы
         tvDisplay = findViewById(R.id.tvDisplay);
         tvResult = findViewById(R.id.tvResult);
 
-        // Number buttons
         btn0 = findViewById(R.id.btn0);
         btn1 = findViewById(R.id.btn1);
         btn2 = findViewById(R.id.btn2);
@@ -42,18 +40,15 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         btn8 = findViewById(R.id.btn8);
         btn9 = findViewById(R.id.btn9);
 
-        // Operation buttons
         btnAdd = findViewById(R.id.btnAdd);
         btnSub = findViewById(R.id.btnSub);
         btnMult = findViewById(R.id.btnMult);
         btnDiv = findViewById(R.id.btnDiv);
 
-        // Other buttons
         btnDot = findViewById(R.id.btnDot);
         btnEquals = findViewById(R.id.btnEquals);
         btnClear = findViewById(R.id.btnClear);
 
-        // прописываем обработчик для всех кнопок
         btn0.setOnClickListener(this);
         btn1.setOnClickListener(this);
         btn2.setOnClickListener(this);
@@ -80,7 +75,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     public void onClick(View v) {
         int id = v.getId();
 
-        // Number buttons (0-9)
         if (id == R.id.btn0 || id == R.id.btn1 || id == R.id.btn2 || id == R.id.btn3 ||
                 id == R.id.btn4 || id == R.id.btn5 || id == R.id.btn6 || id == R.id.btn7 ||
                 id == R.id.btn8 || id == R.id.btn9) {
@@ -96,7 +90,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             return;
         }
 
-        // Decimal point button
         if (id == R.id.btnDot) {
             if (!currentNumber.contains(".")) {
                 currentNumber += ".";
@@ -105,11 +98,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             return;
         }
 
-        // Operation buttons (+, -, *, /)
         if (id == R.id.btnAdd || id == R.id.btnSub || id == R.id.btnMult || id == R.id.btnDiv) {
             if (!currentNumber.isEmpty() && !currentNumber.equals("0")) {
                 if (!firstNumber.isEmpty() && !oper.isEmpty()) {
-                    // If there's already an operation, calculate first
                     calculate();
                 }
                 firstNumber = currentNumber;
@@ -128,7 +119,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             return;
         }
 
-        // Equals button
         if (id == R.id.btnEquals) {
             if (!firstNumber.isEmpty() && !oper.isEmpty() && !currentNumber.isEmpty()) {
                 calculate();
@@ -136,7 +126,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             return;
         }
 
-        // Clear button
         if (id == R.id.btnClear) {
             currentNumber = "0";
             firstNumber = "";
@@ -179,18 +168,15 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 break;
         }
 
-        // формируем строку вывода
         tvResult.setText(firstNumber + " " + oper + " " + num2 + " = " + result);
 
-        // Set result as current number for next operation
         currentNumber = String.valueOf(result);
-        // Remove trailing .0 if it's a whole number
+
         if (currentNumber.endsWith(".0")) {
             currentNumber = currentNumber.substring(0, currentNumber.length() - 2);
         }
         tvDisplay.setText(currentNumber);
 
-        // Reset for next operation
         firstNumber = "";
         oper = "";
     }
